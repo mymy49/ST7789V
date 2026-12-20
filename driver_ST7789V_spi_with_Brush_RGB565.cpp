@@ -124,7 +124,7 @@ void ST7789V_spi_with_Brush_RGB565::sendReg(cmd_t cmd)
 	// Select command mode (DC = LOW), assert CS = LOW, send command byte, and release CS = HIGH
 	mDcPin.port->setOutput(mDcPin.pin, false);
 	mCsPin.port->setOutput(mCsPin.pin, false);
-	mSpi->send(cmd);
+	mSpi->transmit(cmd);
 	mCsPin.port->setOutput(mCsPin.pin, true);
 }
 
@@ -142,9 +142,9 @@ void ST7789V_spi_with_Brush_RGB565::sendReg(cmd_t cmd, uint8_t data)
 	// Send command index with DC = LOW, then parameter byte with DC = HIGH
 	mDcPin.port->setOutput(mDcPin.pin, false);
 	mCsPin.port->setOutput(mCsPin.pin, false);
-	mSpi->send(cmd);
+	mSpi->transmit(cmd);
 	mDcPin.port->setOutput(mDcPin.pin, true);
-	mSpi->send(data);
+	mSpi->transmit(data);
 	mCsPin.port->setOutput(mCsPin.pin, true);
 }
 
@@ -162,9 +162,9 @@ void ST7789V_spi_with_Brush_RGB565::sendReg(cmd_t cmd, uint8_t *data, uint32_t c
 	// Send command index with DC = LOW, then stream parameter buffer with DC = HIGH
 	mDcPin.port->setOutput(mDcPin.pin, false);
 	mCsPin.port->setOutput(mCsPin.pin, false);
-	mSpi->send(cmd);
+	mSpi->transmit(cmd);
 	mDcPin.port->setOutput(mDcPin.pin, true);
-	mSpi->send((int8_t *)data, count);
+	mSpi->transmit((int8_t *)data, count);
 	mCsPin.port->setOutput(mCsPin.pin, true);
 }
 
@@ -183,7 +183,7 @@ void ST7789V_spi_with_Brush_RGB565::sendData(uint16_t *data, uint32_t count)
 	// Stream 16-bit RGB565 pixel array in data mode (DC = HIGH)
 	mDcPin.port->setOutput(mDcPin.pin, true);
 	mCsPin.port->setOutput(mCsPin.pin, false);
-	mSpi->send(data, count);
+	mSpi->transmit(data, count);
 	mCsPin.port->setOutput(mCsPin.pin, true);
 }
 
